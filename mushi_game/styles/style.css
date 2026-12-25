@@ -1,0 +1,634 @@
+/* カラーテーマ（森と樹液） */
+:root {
+  --bg-forest: #2e4028;
+  --bark-dark: #4a3525;
+  --bark-light: #6e5039;
+  --sap-gold: #f5b041;
+  --sap-glow: #ffd56b;
+  --text-light: #fdf8ee;
+  --text-dark: #2c1e14;
+  --hp-good: #58c472;
+  --hp-mid: #f5b041;
+  --hp-low: #ff6b6b;
+}
+
+body {
+  background-color: var(--bg-forest);
+  color: var(--text-light);
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 760px;
+  background-color: var(--bark-dark);
+  border: 6px solid var(--bark-light);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px dashed var(--bark-light);
+  padding-bottom: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-title-btn {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: var(--bark-light);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.back-title-btn:hover {
+  color: var(--sap-glow);
+}
+
+.game-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--sap-glow);
+}
+
+.score-board {
+  display: flex;
+  gap: 16px;
+  font-size: 1rem;
+}
+
+/* クラス＆虫選択 */
+.setup-panel {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.class-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.class-tab {
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: var(--bark-light);
+  color: var(--text-light);
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.class-tab.is-active {
+  background-color: var(--sap-gold);
+  color: var(--text-dark);
+  border-color: var(--sap-glow);
+}
+
+.bug-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bug-chip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--bark-dark);
+  border: 1px solid var(--bark-light);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.bug-chip.is-selected {
+  border-color: var(--sap-glow);
+  box-shadow: 0 0 0 1px var(--sap-glow);
+  color: var(--sap-glow);
+  font-weight: bold;
+}
+
+.tier-desc {
+  font-size: 0.85rem;
+  opacity: 0.92;
+}
+
+/* バトルステージ */
+.battle-stage {
+  background-color: var(--bark-light);
+  border-radius: 14px;
+  padding: 24px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hp-box {
+  width: 100%;
+  max-width: 210px;
+}
+
+.hp-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.hp-bar {
+  width: 100%;
+  height: 12px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--hp-good);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.bug-avatar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background-color: #fdf8ee;
+  border: 4px solid var(--bark-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 3.5rem;
+}
+
+.bug-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.enemy .bug-avatar img {
+  transform: scaleX(-1);
+}
+
+.bug-meta,
+.hand-badge {
+  font-size: 0.8rem;
+  opacity: 0.95;
+}
+
+.sap-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.sap-drop {
+  font-size: 2.4rem;
+}
+
+.result-text {
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--sap-glow);
+}
+
+.reset-btn {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--bark-dark);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+/* 操作ボタン */
+.controls {
+  text-align: center;
+}
+
+.controls-label {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  opacity: 0.92;
+}
+
+.hand-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hand-btn {
+  background-color: var(--sap-gold);
+  color: var(--text-dark);
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #b87b1e;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+}
+
+.hand-btn:hover:not(:disabled) {
+  background-color: var(--sap-glow);
+}
+
+.hand-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.hand-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.enemy-setup {
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enemy-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.setup-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.enemy-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mode-tab,
+.reroll-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background-color: var(--bark-dark);
+  color: var(--text-light);
+  border: 1px solid var(--bark-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.mode-tab.is-active {
+  background-color: var(--sap-gold);
+  color: var(--text-dark);
+  border-color: var(--sap-glow);
+  font-weight: bold;
+}
+
+.reroll-btn:hover:not(:disabled) {
+  border-color: var(--sap-glow);
+  color: var(--sap-glow);
+}
+
+.reroll-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.enemy-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enemy-tier-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.enemy-tier-label {
+  min-width: 34px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: var(--sap-glow);
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 213, 107, 0.35);
+  border-radius: 6px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.enemy-select.is-hidden {
+  display: none;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.mode-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.battle-mode-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.battle-mode-tab {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--bark-light);
+  color: var(--text-light);
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.battle-mode-tab.is-active {
+  background-color: var(--sap-glow);
+  color: var(--text-dark);
+}
+
+.turn-status {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--sap-glow);
+}
+
+.hand-badge.is-hidden-hand {
+  color: var(--sap-glow);
+  letter-spacing: 0.08em;
+}
+
+/* ローディング＆タイトル画面オーバーレイ */
+.screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(245, 176, 65, 0.2), transparent 55%),
+    linear-gradient(180deg, #24331f 0%, #182215 100%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.screen-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-screen {
+  z-index: 200;
+}
+
+.loading-box {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--bark-dark);
+  border: 4px solid var(--bark-light);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.loading-sap {
+  font-size: 3.4rem;
+  margin-bottom: 12px;
+  animation: sap-float 1.3s ease-in-out infinite;
+}
+
+@keyframes sap-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.06); }
+}
+
+.loading-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--sap-glow);
+  margin-bottom: 16px;
+}
+
+.loading-bar {
+  width: 100%;
+  height: 14px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 213, 107, 0.35);
+}
+
+.loading-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sap-gold), var(--sap-glow));
+  transition: width 0.12s ease;
+}
+
+.loading-percent {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.title-card {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--bark-dark);
+  border: 6px solid var(--bark-light);
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title-badge {
+  display: inline-block;
+  align-self: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(245, 176, 65, 0.18);
+  color: var(--sap-glow);
+  border: 1px solid rgba(255, 213, 107, 0.4);
+}
+
+.main-title {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: var(--sap-glow);
+  text-shadow: 0 4px 0 #2c1e14;
+  line-height: 1.2;
+}
+
+.title-lead {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.title-rules {
+  text-align: left;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.start-btn {
+  margin-top: 4px;
+  align-self: center;
+  background-color: var(--sap-gold);
+  color: var(--text-dark);
+  font-size: 1.15rem;
+  font-weight: bold;
+  padding: 14px 36px;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #b87b1e;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.start-btn:hover {
+  background-color: var(--sap-glow);
+}
+
+.start-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b87b1e;
+}
+
+/* ストーリーモード進行バナー */
+.story-banner {
+  background: linear-gradient(135deg, rgba(245, 176, 65, 0.16), rgba(0, 0, 0, 0.35));
+  border: 1px solid rgba(255, 213, 107, 0.45);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-banner.is-hidden {
+  display: none;
+}
+
+.story-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-stage-badge {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--sap-gold);
+  color: var(--text-dark);
+}
+
+.story-boss-name {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--sap-glow);
+}
+
+.story-dialogue {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.next-stage-btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--sap-glow);
+  color: var(--text-dark);
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b87b1e;
+}
+
+.next-stage-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .battle-stage {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,159 @@
+<!-- AI便りで制作約5～6時間 -->
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>樹液争奪戦</title>
+  <link rel="stylesheet" href="reset/reset.css">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <!-- ローディング画面 -->
+  <div class="screen-overlay loading-screen" id="loading-screen" aria-live="polite">
+    <div class="loading-box">
+      <div class="loading-sap" aria-hidden="true">🍯</div>
+      <p class="loading-title">樹液を集めています...</p>
+      <div class="loading-bar">
+        <div class="loading-fill" id="loading-fill"></div>
+      </div>
+      <p class="loading-percent" id="loading-percent">0%</p>
+    </div>
+  </div>
+
+  <!-- タイトル画面 -->
+  <section class="screen-overlay title-screen is-hidden" id="title-screen" aria-label="タイトル画面">
+    <div class="title-card">
+      <p class="title-badge">SAP TERRITORY JANKEN</p>
+      <h1 class="main-title">樹液争奪戦</h1>
+      <p class="title-lead">
+        クヌギの樹液をめぐる虫たちの縄張りバトル！<br>
+        必殺技の手を合わせて一発逆転を狙え。
+      </p>
+      <ul class="title-rules">
+        <li><strong>小・中・大</strong>の3クラス＆必殺技システム</li>
+        <li><strong>CPU戦</strong>（全クラス重複ありランダム／自由選択）</li>
+        <li><strong>PvP</strong>（2人対戦・入力秘匿のブラインド勝負）</li>
+        <li><strong>ストーリーモード</strong>（全4戦・ボス「ヌシカブト」に挑戦）</li>
+      </ul>
+      <button class="start-btn" id="start-game-btn" type="button">ゲームをはじめる</button>
+    </div>
+  </section>
+
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <button class="back-title-btn" id="back-title-btn" type="button">← タイトル</button>
+        <h2 class="game-title">樹液争奪戦</h2>
+      </div>
+      <div class="score-board">
+        <span>勝ち: <strong id="win-count">0</strong></span>
+        <span>負け: <strong id="lose-count">0</strong></span>
+      </div>
+    </header>
+
+    <section class="mode-banner" aria-label="対戦モード">
+      <div class="battle-mode-tabs">
+        <button class="battle-mode-tab is-active" data-battle-mode="cpu" type="button">CPU戦</button>
+        <button class="battle-mode-tab" data-battle-mode="pvp" type="button">PvP（2人対戦）</button>
+        <button class="battle-mode-tab" data-battle-mode="story" type="button">ストーリー</button>
+      </div>
+      <p class="turn-status" id="turn-status">CPU戦モード</p>
+    </section>
+
+    <!-- クラス選択＆虫選択 -->
+    <section class="setup-panel">
+      <div class="class-tabs" role="tablist" aria-label="パワーバランス区分">
+        <button class="class-tab is-active" data-tier="small" type="button">小</button>
+        <button class="class-tab" data-tier="medium" type="button">中</button>
+        <button class="class-tab" data-tier="large" type="button">大</button>
+      </div>
+      <div class="bug-select" id="bug-select"></div>
+      <p class="tier-desc" id="tier-desc"></p>
+
+      <!-- CPU戦時の敵の選び方 -->
+      <div class="enemy-setup" id="cpu-enemy-setup">
+        <div class="enemy-mode-row">
+          <span class="setup-label">敵の選び方:</span>
+          <div class="enemy-mode-tabs">
+            <button class="mode-tab is-active" data-enemy-mode="random" type="button">ランダム（全クラス・重複OK）</button>
+            <button class="mode-tab" data-enemy-mode="manual" type="button">自由に選ぶ</button>
+          </div>
+          <button class="reroll-btn" id="reroll-enemy-btn" type="button">敵を再抽選</button>
+        </div>
+        <div class="enemy-select is-hidden" id="enemy-select"></div>
+      </div>
+
+      <!-- PvP時のP2の虫選択 -->
+      <div class="enemy-setup is-hidden" id="pvp-enemy-setup">
+        <div class="enemy-mode-row">
+          <span class="setup-label">P2の虫:</span>
+          <button class="reroll-btn" id="pvp-random-btn" type="button">P2をランダム決定</button>
+        </div>
+        <div class="enemy-select" id="pvp-enemy-select"></div>
+      </div>
+    </section>
+
+    <!-- ストーリー進行バナー -->
+    <section class="story-banner is-hidden" id="story-banner" aria-label="ストーリー進行">
+      <div class="story-header-row">
+        <span class="story-stage-badge" id="story-stage-badge">第1戦 / 全4戦</span>
+        <span class="story-boss-name" id="story-boss-name">VS コカブト</span>
+      </div>
+      <p class="story-dialogue" id="story-dialogue"></p>
+      <div class="story-actions">
+        <button class="next-stage-btn is-hidden" id="next-stage-btn" type="button">次の戦へ進む →</button>
+        <button class="reroll-btn" id="restart-story-btn" type="button">最初からやり直す</button>
+      </div>
+    </section>
+
+    <!-- メインステージ -->
+    <main class="battle-stage">
+      <div class="character enemy">
+        <div class="hp-box">
+          <div class="hp-label">
+            <span id="enemy-name">敵</span>
+            <span id="enemy-hp-text">0 / 0</span>
+          </div>
+          <div class="hp-bar"><div class="hp-fill" id="enemy-hp-bar"></div></div>
+        </div>
+        <div class="bug-avatar" id="enemy-bug"></div>
+        <p class="bug-meta" id="enemy-meta"></p>
+        <p class="hand-badge" id="enemy-hand">手: -</p>
+      </div>
+
+      <div class="sap-spot">
+        <span class="sap-drop">🍯</span>
+        <p class="result-text" id="result-text">勝負！</p>
+        <button class="reset-btn" id="reset-btn" type="button">HPリセット</button>
+      </div>
+
+      <div class="character player">
+        <div class="hp-box">
+          <div class="hp-label">
+            <span id="player-name">あなた</span>
+            <span id="player-hp-text">0 / 0</span>
+          </div>
+          <div class="hp-bar"><div class="hp-fill" id="player-hp-bar"></div></div>
+        </div>
+        <div class="bug-avatar" id="player-bug"></div>
+        <p class="bug-meta" id="player-meta"></p>
+        <p class="hand-badge" id="player-hand">手: -</p>
+      </div>
+    </main>
+
+    <!-- 操作エリア -->
+    <footer class="controls">
+      <p class="controls-label" id="controls-label">出す手を選んでください（必殺技の手と一致で大ダメージ！）</p>
+      <div class="hand-buttons">
+        <button class="hand-btn" data-hand="gu" type="button">✊ グー</button>
+        <button class="hand-btn" data-hand="choki" type="button">✌️ チョキ</button>
+        <button class="hand-btn" data-hand="pa" type="button">🖐️ パー</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>
